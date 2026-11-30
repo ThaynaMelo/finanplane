@@ -1,0 +1,14 @@
+# Arquivos gerados na compilação
+target/
+build/
+dist/
+*.class
+
+# Configurações locais do NetBeans
+nbproject/private/
+nbactions.xml
+nb-configuration.xml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
