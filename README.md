@@ -3,11 +3,11 @@
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 ![Java](https://img.shields.io/badge/Java-17-blue)
 ![MySQL](https://img.shields.io/badge/MySQL-8-orange)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-5.0-green)
 
 ## 📌 Status do projeto
 
-🚧 **Em desenvolvimento** – Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas (Senac).
-
+🚧 **Em desenvolvimento** – Projeto Integrador I do curso Técnico em Desenvolvimento de Sistemas (Senac).
 ## 🎯 Objetivo do software
 
 O **FinanPlane** é uma aplicação desktop de controle financeiro pessoal. Ele serve para que a pessoa
@@ -19,6 +19,8 @@ O objetivo é ajudar o usuário a entender para onde vai o dinheiro, evitar gast
 e tomar decisões financeiras com mais segurança.
 
 ## ⚙️ Funcionalidades do sistema (requisitos)
+
+### Requisitos funcionais
 
 | Código | Requisito funcional |
 |---|---|
@@ -36,26 +38,34 @@ e tomar decisões financeiras com mais segurança.
 | RF12 | Prever receitas, despesas e saldo do próximo mês (média dos últimos 3 meses) |
 | RF13 | Exportar os lançamentos do mês para arquivo CSV |
 
-**Requisitos não funcionais:** interface desktop em português, padrão MVC com DAO, acesso ao banco
-com `PreparedStatement` (proteção contra SQL Injection), validação dos campos e mensagens de erro claras.
+### Requisitos não funcionais
+
+| Código | Requisito não funcional |
+|---|---|
+| RNF01 | Interface desktop em português, com mensagens de erro claras |
+| RNF02 | Arquitetura em camadas: MVC com padrão DAO |
+| RNF03 | Acesso ao banco com `PreparedStatement` (proteção contra SQL Injection) |
+| RNF04 | Senhas nunca armazenadas em texto puro (hash SHA-256) |
+| RNF05 | Validação dos campos antes de gravar no banco |
+| RNF06 | Código-fonte versionado no GitHub |
 
 ## 🛠️ Tecnologias aplicadas
 
-- **Java 17** – linguagem de programação
+- **Java 17** – linguagem de programação (orientação a objetos)
 - **Java Swing** – interface gráfica desktop
 - **JDBC** (MySQL Connector/J) – conexão do Java com o banco de dados
-- **MySQL** – banco de dados relacional
+- **MySQL 8** – banco de dados relacional
 - **MySQL Workbench** – modelagem e criação do banco
-- **Apache NetBeans** – IDE de desenvolvimento
+- **Apache NetBeans** (projeto Maven) – IDE de desenvolvimento
 - **UML** – diagrama de classes
 - **Figma** – protótipo de telas (UX/UI)
-- **Git e GitHub** – versionamento de código
+- **Git, Git Bash e GitHub** – versionamento de código
 
 ## 👩‍💻 Time de desenvolvedores
 
-| Nome | Função |
-|---|---|
-| Thayná Souza de Melo | Desenvolvedora (análise, banco de dados, programação e documentação) |
+| Nome | Função | GitHub |
+|---|---|---|
+| Thayná Souza de Melo | Desenvolvedora (análise, banco de dados, programação e documentação) | [@ThaynaMelo](https://github.com/ThaynaMelo) |
 
 ## ▶️ Como executar
 
@@ -68,15 +78,30 @@ com `PreparedStatement` (proteção contra SQL Injection), validação dos campo
 ## 📁 Estrutura do projeto
 
 ```
-FinanPlane/
-├── database/finanplane.sql       → script do banco + dados de teste
+finanplane/
+├── README.md                     → este arquivo
+├── .gitignore                    → arquivos que o Git não versiona (build, NetBeans)
 ├── pom.xml                       → configuração do projeto (dependência do driver MySQL)
-└── src/main/java/br/com/finanplane/
-    ├── Main.java                 → ponto de entrada
-    ├── conexao/                  → conexão JDBC
-    ├── model/                    → classes de domínio
-    ├── dao/                      → acesso a dados (CRUD)
-    ├── service/                  → regra da previsão de gastos
-    ├── util/                     → formatação, segurança e sessão
-    └── view/                     → telas Swing
+├── database/finanplane.sql       → script do banco + dados de teste
+└── src/main/
+    ├── resources/db.properties   → dados de acesso ao MySQL
+    └── java/br/com/finanplane/
+        ├── Main.java             → ponto de entrada
+        ├── conexao/              → conexão JDBC
+        ├── model/                → classes de domínio
+        ├── dao/                  → acesso a dados (CRUD)
+        ├── service/              → regra da previsão de gastos
+        ├── util/                 → formatação, segurança e sessão
+        └── view/                 → telas Swing
+```
+
+## 🔀 Versionamento
+
+O projeto é versionado com **Git** e hospedado no **GitHub**. Fluxo usado no desenvolvimento:
+
+```bash
+git pull origin main          # atualiza a cópia local
+git add .                     # prepara as alterações
+git commit -m "mensagem"      # registra a alteração
+git push origin main          # envia para o GitHub
 ```
